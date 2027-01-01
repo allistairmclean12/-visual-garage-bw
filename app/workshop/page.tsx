@@ -27,10 +27,14 @@ const DEMO_SEED_JOBS: GarageJobCard[] = [
     plateNumber: "B 719 BKP",
     mileageKm: "62,400",
     mode: "Visual Part Picker",
+    serviceType: "Mobile Mechanic Call-Out",
+    callOutPaid: true,
+    paymentMethod: "Orange Money",
+    paymentRef: "OM-88412",
     zones: ["brakes", "engine"],
     repairs: [REPAIR_CATALOG[3], REPAIR_CATALOG[0]],
-    notes: "Front pads squealing in traffic; needs car by 4 PM.",
-    totalBwp: 1840,
+    notes: "Front pads squealing in traffic; parked in Gaborone CBD.",
+    totalBwp: 2090,
     stage: "In Bay",
   },
 ];
@@ -68,7 +72,11 @@ export default function WorkshopOwnerBoard() {
   function buildWhatsAppHref(job: GarageJobCard) {
     const cleanPhone = job.phone.replace(/[^0-9]/g, "") || "26771000000";
     const itemsSummary = job.repairs.map((r) => `• ${r.title} (P ${r.priceBwp})`).join("\n");
-    const msg = `Dumela ${job.customerName}! Update from VisualGarage BW for your ${job.vehicleTitle} (${job.plateNumber}) [Job #${job.id}]:\n\nStatus: *${job.stage}*\n${itemsSummary}\n\nEstimated Total: *P ${job.totalBwp.toLocaleString()}*`;
+    const paymentLine =
+      job.serviceType === "Mobile Mechanic Call-Out"
+        ? `\nCall-Out Fee: ${job.callOutPaid ? `PAID (${job.paymentMethod || "Instant Transfer"})` : "Pending"}`
+        : "";
+    const msg = `Dumela ${job.customerName}! Update from VisualGarage BW for your ${job.vehicleTitle} (${job.plateNumber}) [Job #${job.id}]:\n\nStatus: *${job.stage}* (${job.serviceType})${paymentLine}\n${itemsSummary}\n\nEstimated Total: *P ${job.totalBwp.toLocaleString()}*`;
     const slash = String.fromCharCode(47);
     return `https:${slash}${slash}wa.me${slash}${cleanPhone}?text=${encodeURIComponent(msg)}`;
   }
@@ -84,12 +92,12 @@ export default function WorkshopOwnerBoard() {
               <span className="text-lg font-bold text-white">
                 VisualGarage<span className="text-amber-400">BW</span> · Workshop Bay Board
               </span>
-              <span className="rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 border border-amber-400/30">
+              <span className="rounded-full border border-amber-400/30 bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">
                 Owner &amp; Mechanic View
               </span>
             </div>
             <p className="text-xs text-slate-400">
-              Manage incoming visual car quotes, update bay status &amp; send instant WhatsApp updates
+              Manage incoming visual car quotes, verify instant call-out payments &amp; send WhatsApp updates
             </p>
           </div>
 
@@ -112,7 +120,7 @@ export default function WorkshopOwnerBoard() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 space-y-4">
+      <main className="mx-auto max-w-7xl space-y-4 px-4 py-6 sm:px-6">
         {jobs.map((job) => (
           <article
             key={job.id}
@@ -129,8 +137,13 @@ export default function WorkshopOwnerBoard() {
                     <span className="text-amber-300">{job.plateNumber}</span>
                   </h2>
                   <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-medium text-sky-300">
-                    {job.mode}
+                    {job.serviceType}
                   </span>
+                  {job.callOutPaid && (
+                    <span className="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+                      ✓ Call-Out Paid ({job.paymentMethod || "Instant Transfer"})
+                    </span>
+                  )}
                 </div>
                 <p className="mt-1 text-xs text-slate-400">
                   Driver: <strong className="text-slate-200">{job.customerName}</strong> ({job.phone}) · Mileage: {job.mileageKm} km · Submitted {job.createdAt}
@@ -153,7 +166,7 @@ export default function WorkshopOwnerBoard() {
             </div>
 
             <div className="mt-4 grid gap-4 md:grid-cols-12">
-              <div className="md:col-span-7 space-y-2">
+              <div className="space-y-2 md:col-span-7">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   Selected Car Systems &amp; Parts ({job.zones.join(", ")})
                 </div>
@@ -189,7 +202,7 @@ export default function WorkshopOwnerBoard() {
                         onClick={() => updateStage(job.id, st)}
                         className={`cursor-pointer rounded-xl px-3.5 py-2 text-left text-xs font-semibold transition ${
                           active
-                            ? "bg-amber-400 text-slate-950 font-bold"
+                            ? "bg-amber-400 font-bold text-slate-950"
                             : "border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700"
                         }`}
                       >

@@ -33,6 +33,83 @@ export type CarZoneInfo = {
   summary: string;
 };
 
+export const CAR_MAKES_AND_MODELS: Record<string, string[]> = {
+  Toyota: [
+    "Hilux 2.4 / 2.8 GD-6",
+    "Fortuner",
+    "Corolla / Quest",
+    "Vitz / Yaris",
+    "RunX / Allex",
+    "RAV4",
+    "Land Cruiser Prado / 200 / 300",
+    "Quantum / HiAce",
+    "Avanza / Rumion",
+  ],
+  Volkswagen: [
+    "Polo Vivo",
+    "Polo TSI / GTI",
+    "Golf 6 / 7 / 8",
+    "Amarok",
+    "Tiguan",
+    "T-Cross",
+    "Caddy / Transporter",
+  ],
+  Honda: ["Fit / Jazz", "Civic", "CR-V", "HR-V", "Ballade"],
+  Mazda: ["Demio / Mazda2", "Mazda3 / Axela", "CX-5", "CX-3", "BT-50"],
+  Nissan: [
+    "NP200",
+    "NP300 Hardbody",
+    "Navara",
+    "X-Trail",
+    "Qashqai",
+    "Tiida / Almera",
+    "March / Micra",
+  ],
+  Ford: ["Ranger", "Everest", "Fiesta", "EcoSport", "Focus", "Figo"],
+  "Mercedes-Benz": ["C-Class", "E-Class", "GLC / GLE", "A-Class", "Sprinter / Vito"],
+  BMW: ["3 Series (320i / 320d)", "1 Series", "5 Series", "X3", "X5"],
+  Isuzu: ["D-Max", "KB 250 / 300", "MU-X"],
+  Hyundai: ["Grand i10", "i20", "Tucson", "Creta", "H-1"],
+  Kia: ["Picanto", "Rio", "Sportage", "Seltos"],
+  Mitsubishi: ["Triton", "Pajero / Pajero Sport", "ASX / Outlander"],
+  Subaru: ["Forester", "Impreza / XV", "Outback"],
+  Suzuki: ["Swift", "Jimny", "Vitara / Fronx", "Ertiga"],
+  "Other / Custom": ["Specify Custom Model"],
+};
+
+export const CALL_OUT_FEE_BWP = 250;
+
+export const PAYMENT_CHANNELS = [
+  {
+    id: "orange-money",
+    name: "Orange Money",
+    ussd: "*145#",
+    merchantCode: "MERCHANT CODE: 482910 (VisualGarage BW)",
+    instructions: "Dial *145# → Pay Merchant → Enter Code 482910 → Enter Amount & Reference",
+  },
+  {
+    id: "myzaka",
+    name: "Mascom MyZaka",
+    ussd: "*167#",
+    merchantCode: "TILL NUMBER: 719042 (VisualGarage BW)",
+    instructions: "Dial *167# → Pay Bill / Till → Enter 719042 → Enter Amount & Reference",
+  },
+  {
+    id: "smega",
+    name: "BTC Smega",
+    ussd: "*173#",
+    merchantCode: "MERCHANT ID: 309184 (VisualGarage BW)",
+    instructions: "Dial *173# → Merchant Payment → Enter 309184 → Enter Amount & Reference",
+  },
+  {
+    id: "instant-eft",
+    name: "Instant EFT (FNB / Absa / Stanbic / Stanchart)",
+    ussd: "Instant Clearing",
+    merchantCode: "FNB Botswana · Acc: 62891044219 · Branch: 282267 (Gaborone Main)",
+    instructions: "Use your Quote ID (e.g. VG-XXXX) as beneficiary reference for instant dispatch.",
+  },
+];
+
 export const CAR_ZONES: CarZoneInfo[] = [
   {
     id: "engine",
@@ -268,6 +345,10 @@ export type GarageJobCard = {
   plateNumber: string;
   mileageKm: string;
   mode: "Visual Part Picker" | "Symptom Diagnostic";
+  serviceType: "Workshop Bay Drop-Off" | "Mobile Mechanic Call-Out";
+  callOutPaid: boolean;
+  paymentMethod?: string;
+  paymentRef?: string;
   zones: CarZoneId[];
   repairs: RepairOption[];
   notes: string;
@@ -277,3 +358,4 @@ export type GarageJobCard = {
 
 export const JOBS_STORAGE_KEY = "visual_garage_bw_jobs_v1";
 export const PROFILE_STORAGE_KEY = "visual_garage_bw_driver_v1";
+export const WORKSHOP_WHATSAPP_NUMBER = "26771000000";
