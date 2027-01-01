@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Interactive3DCar from "@/components/Interactive3DCar";
 import {
   CAR_ZONES,
   CAR_MAKES_AND_MODELS,
@@ -405,123 +406,17 @@ export default function VisualGarageCustomerApp() {
                 </div>
               </div>
 
-              {/* Interactive Vehicle Blueprint */}
-              <div className="relative mt-5 overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-b from-[#0b1220] to-[#080c15] p-4">
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-20"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, #1e293b 1px, transparent 1px), linear-gradient(to bottom, #1e293b 1px, transparent 1px)",
-                    backgroundSize: "28px 28px",
-                  }}
-                />
+              {/* Live Interactive 3D Car Showroom & X-Ray Stage */}
+              <Interactive3DCar
+                vehicleTitle={fullVehicleTitle}
+                carMake={carMake}
+                carModel={resolvedModelName}
+                selectedZone={selectedZone}
+                chosenZones={Array.from(new Set(chosenRepairs.map((r) => r.zone)))}
+                onSelectZone={(z) => setSelectedZone(z)}
+              />
 
-                <div className="relative mx-auto aspect-[16/9] w-full max-w-2xl">
-                  <svg viewBox="0 0 800 420" className="h-full w-full" fill="none">
-                    <ellipse cx="400" cy="342" rx="340" ry="18" fill="rgba(15, 23, 42, 0.9)" />
-                    <path
-                      d="M72 268C72 232 94 206 142 196L238 176L334 114C364 96 404 92 456 92H576C626 92 664 114 694 166L726 206C744 218 752 238 752 268V292C752 304 742 312 728 312H676C676 266 640 232 596 232C552 232 516 266 516 312H284C284 266 248 232 204 232C160 232 124 266 124 312H88C78 312 72 304 72 292V268Z"
-                      fill="rgba(30, 41, 59, 0.55)"
-                      stroke="#64748b"
-                      strokeWidth="2.5"
-                    />
-                    <path
-                      d="M262 178L344 124C368 110 402 108 448 108H564C604 108 634 126 658 178H262Z"
-                      fill="rgba(56, 189, 248, 0.08)"
-                      stroke="#475569"
-                      strokeWidth="1.8"
-                    />
-                    <line x1="448" y1="108" x2="448" y2="178" stroke="#475569" strokeWidth="2" />
-
-                    <rect
-                      x="130"
-                      y="196"
-                      width="102"
-                      height="62"
-                      rx="10"
-                      fill={selectedZone === "engine" ? "rgba(251, 191, 36, 0.25)" : "rgba(51, 65, 85, 0.35)"}
-                      stroke={selectedZone === "engine" ? "#fbbf24" : "#475569"}
-                      strokeWidth="2"
-                    />
-                    <rect
-                      x="92"
-                      y="206"
-                      width="26"
-                      height="56"
-                      rx="5"
-                      fill={selectedZone === "cooling" ? "rgba(56, 189, 248, 0.28)" : "rgba(51, 65, 85, 0.35)"}
-                      stroke={selectedZone === "cooling" ? "#38bdf8" : "#475569"}
-                      strokeWidth="2"
-                    />
-                    <rect
-                      x="252"
-                      y="252"
-                      width="245"
-                      height="24"
-                      rx="8"
-                      fill={selectedZone === "transmission" ? "rgba(251, 191, 36, 0.25)" : "rgba(51, 65, 85, 0.3)"}
-                      stroke={selectedZone === "transmission" ? "#fbbf24" : "#475569"}
-                      strokeWidth="1.8"
-                    />
-                    <path
-                      d="M498 268H698L724 282"
-                      stroke={selectedZone === "exhaust" ? "#fbbf24" : "#475569"}
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                    />
-
-                    <circle cx="204" cy="312" r="56" fill="#090d16" stroke="#94a3b8" strokeWidth="3" />
-                    <circle
-                      cx="204"
-                      cy="312"
-                      r="32"
-                      fill={selectedZone === "brakes" ? "rgba(251, 191, 36, 0.3)" : "rgba(30, 41, 59, 0.8)"}
-                      stroke={selectedZone === "brakes" ? "#fbbf24" : "#64748b"}
-                      strokeWidth="2.5"
-                    />
-
-                    <circle cx="596" cy="312" r="56" fill="#090d16" stroke="#94a3b8" strokeWidth="3" />
-                    <circle
-                      cx="596"
-                      cy="312"
-                      r="32"
-                      fill={selectedZone === "suspension" ? "rgba(56, 189, 248, 0.3)" : "rgba(30, 41, 59, 0.8)"}
-                      stroke={selectedZone === "suspension" ? "#38bdf8" : "#64748b"}
-                      strokeWidth="2.5"
-                    />
-                  </svg>
-
-                  {CAR_ZONES.map((zone) => {
-                    const isSelected = selectedZone === zone.id;
-                    const hasChosenRepairs = chosenRepairs.some(
-                      (r) => r.zone === zone.id
-                    );
-
-                    return (
-                      <button
-                        key={zone.id}
-                        type="button"
-                        onClick={() => setSelectedZone(zone.id)}
-                        style={{ left: `${zone.x}%`, top: `${zone.y}%` }}
-                        className={`-translate-x-1/2 -translate-y-1/2 absolute flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-lg transition-all ${
-                          isSelected
-                            ? "z-20 scale-110 bg-amber-400 text-slate-950 ring-4 ring-amber-400/30"
-                            : hasChosenRepairs
-                            ? "z-10 bg-emerald-500 text-slate-950"
-                            : "z-10 border border-slate-600 bg-slate-900/90 text-slate-100 hover:border-amber-400 hover:text-amber-300"
-                        }`}
-                      >
-                        <span
-                          className={`h-2 w-2 rounded-full ${
-                            isSelected ? "animate-ping bg-slate-950" : "bg-amber-400"
-                          }`}
-                        />
-                        <span>{zone.shortLabel}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
+              <div className="mt-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-3">
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-4 py-2.5">
                   <div>
                     <span className="text-xs font-bold text-amber-300">
