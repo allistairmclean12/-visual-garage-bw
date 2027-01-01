@@ -36,31 +36,31 @@ export function detectBodyStyle(make: string, model: string): VehicleBodyStyle {
 
 const BODY_PATHS: Record<VehicleBodyStyle, { outer: string; glass: string; label: string }> = {
   pickup: {
-    label: "Double-Cab Bakkie",
+    label: "Double-Cab Bakkie · 3D Studio Cutaway",
     outer:
       "M68 268C68 232 90 206 138 196L236 176L324 114C352 96 386 92 436 92H496V184H734C746 196 752 218 752 268V292C752 304 742 312 728 312H676C676 266 640 232 596 232C552 232 516 266 516 312H284C284 266 248 232 204 232C160 232 124 266 124 312H84C74 312 68 304 68 292V268Z",
     glass: "M258 178L334 122C356 110 386 108 428 108H480V178H258Z",
   },
   suv: {
-    label: "Full-Size SUV",
+    label: "Full-Size SUV · 3D Studio Cutaway",
     outer:
       "M72 268C72 232 94 206 142 196L238 176L334 114C364 96 404 92 456 92H618C662 92 694 114 716 168L736 206C748 220 752 240 752 268V292C752 304 742 312 728 312H676C676 266 640 232 596 232C552 232 516 266 516 312H284C284 266 248 232 204 232C160 232 124 266 124 312H88C78 312 72 304 72 292V268Z",
     glass: "M262 178L344 124C368 110 402 108 448 108H604C642 108 668 126 688 178H262Z",
   },
   hatchback: {
-    label: "Compact Hatchback",
+    label: "Compact Hatchback · 3D Studio Cutaway",
     outer:
       "M84 272C84 236 106 210 152 200L244 180L334 122C362 106 398 102 448 102H568C612 102 648 124 676 178L702 214C716 226 722 244 722 272V294C722 305 712 312 698 312H664C664 268 630 234 588 234C546 234 512 268 512 312H288C288 268 254 234 212 234C170 234 136 268 136 312H100C90 312 84 305 84 294V272Z",
     glass: "M266 182L344 130C368 118 398 116 442 116H556C592 116 622 134 644 182H266Z",
   },
   sedan: {
-    label: "Executive Sedan",
+    label: "Executive Sedan · 3D Studio Cutaway",
     outer:
       "M72 272C72 238 94 212 142 202L244 182L342 122C372 106 408 102 458 102H542C584 102 616 122 648 178L724 196C744 206 752 228 752 268V292C752 304 742 312 728 312H676C676 266 640 232 596 232C552 232 516 266 516 312H284C284 266 248 232 204 232C160 232 124 266 124 312H88C78 312 72 304 72 292V272Z",
     glass: "M268 184L352 130C376 118 408 116 452 116H532C568 116 596 134 622 184H268Z",
   },
   van: {
-    label: "Commercial Minibus",
+    label: "Commercial Minibus · 3D Studio Cutaway",
     outer:
       "M76 268C76 226 94 188 136 168L204 108C228 92 258 88 298 88H676C716 88 742 112 746 156L750 268V292C750 304 740 312 726 312H676C676 266 640 232 596 232C552 232 516 266 516 312H284C284 266 248 232 204 232C160 232 124 266 124 312H92C82 312 76 304 76 292V268Z",
     glass: "M164 172L218 118C238 106 264 104 298 104H672C702 104 720 120 724 172H164Z",
@@ -137,7 +137,7 @@ export default function Interactive3DCar({
               d={shape.outer}
               fill="url(#vgBodyGrad)"
               stroke="#94a3b8"
-              strokeWidth="2.4"
+              strokeWidth="2.6" filter="drop-shadow(0px 10px 18px rgba(0,0,0,0.75))"
               strokeLinejoin="round"
             />
             <path
@@ -196,7 +196,7 @@ export default function Interactive3DCar({
               strokeLinecap="round"
             />
 
-            <circle cx="204" cy="312" r="56" fill="#090d16" stroke="#94a3b8" strokeWidth="3" />
+            <circle cx="204" cy="312" r="56" fill="#090d16" stroke="#cbd5e1" strokeWidth="3.5" /><circle cx="204" cy="312" r="44" fill="none" stroke="#334155" strokeWidth="2" /><line x1="204" y1="276" x2="204" y2="348" stroke="#94a3b8" strokeWidth="3" /><line x1="168" y1="312" x2="240" y2="312" stroke="#94a3b8" strokeWidth="3" /><path d="M222 288A30 30 0 0 1 232 308" stroke="#f59e0b" strokeWidth="6" strokeLinecap="round" />
             <circle
               cx="204"
               cy="312"
@@ -206,7 +206,7 @@ export default function Interactive3DCar({
               strokeWidth="2.5"
             />
 
-            <circle cx="596" cy="312" r="56" fill="#090d16" stroke="#94a3b8" strokeWidth="3" />
+            <circle cx="596" cy="312" r="56" fill="#090d16" stroke="#cbd5e1" strokeWidth="3.5" /><circle cx="596" cy="312" r="44" fill="none" stroke="#334155" strokeWidth="2" /><line x1="596" y1="276" x2="596" y2="348" stroke="#94a3b8" strokeWidth="3" /><line x1="560" y1="312" x2="632" y2="312" stroke="#94a3b8" strokeWidth="3" /><path d="M614 288A30 30 0 0 1 624 308" stroke="#f59e0b" strokeWidth="6" strokeLinecap="round" />
             <circle
               cx="596"
               cy="312"
