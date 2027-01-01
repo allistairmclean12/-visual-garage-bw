@@ -86,10 +86,10 @@ export default function Interactive3DCar({
 }: Props) {
   const bodyStyle = detectBodyStyle(carMake, carModel);
   const shape = BODY_PATHS[bodyStyle];
-  const [hasPhoto, setHasPhoto] = useState(true);
+  const [hasPhoto] = useState(false);
 
   useEffect(() => {
-    setHasPhoto(true);
+    
   }, [bodyStyle]);
 
   return (
@@ -119,7 +119,7 @@ export default function Interactive3DCar({
           <img
             src={`/vehicles/${bodyStyle}.png`}
             alt={vehicleTitle}
-            onError={() => setHasPhoto(false)}
+            
             className="h-full w-full rounded-xl object-contain"
           />
         ) : (
