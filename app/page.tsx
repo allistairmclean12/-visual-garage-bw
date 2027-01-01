@@ -20,6 +20,7 @@ import {
 export default function VisualGarageCustomerApp() {
   const [driverName, setDriverName] = useState("");
   const [phone, setPhone] = useState("");
+  const [targetWhatsApp, setTargetWhatsApp] = useState("");
   const [carMake, setCarMake] = useState("Toyota");
   const [carModel, setCarModel] = useState("Hilux 2.4 / 2.8 GD-6");
   const [customModel, setCustomModel] = useState("");
@@ -60,6 +61,7 @@ export default function VisualGarageCustomerApp() {
         if (p.phone) {
           setPhone(p.phone);
           setPayerMobile(p.phone);
+          setTargetWhatsApp(p.phone);
         }
         if (p.carMake) setCarMake(p.carMake);
         if (p.carModel) setCarModel(p.carModel);
@@ -147,8 +149,19 @@ export default function VisualGarageCustomerApp() {
     PAYMENT_CHANNELS.find((c) => c.id === selectedChannelId) ||
     PAYMENT_CHANNELS[0];
 
-  function buildWhatsAppQuoteUrl(jobIdOverride?: string) {
+  function formatBwWhatsApp(raw: string) {
+    const digits = (raw || "").replace(/[^0-9]/g, "");
+    if (!digits) return WORKSHOP_WHATSAPP_NUMBER;
+    if (digits.startsWith("00")) return digits.slice(2);
+    if (digits.length === 8 && (digits.startsWith("7") || digits.startsWith("3"))) {
+      return "267" + digits;
+    }
+    return digits;
+  }
+
+  function buildWhatsAppQuoteUrl(jobIdOverride?: string, customRecipient?: string) {
     const refId = jobIdOverride || submittedJob?.id || "ESTIMATE";
+    const recipient = formatBwWhatsApp(customRecipient || targetWhatsApp || phone);
     const lines = chosenRepairs
       .map((r) => `• ${r.title}: *P ${r.priceBwp.toLocaleString()}*`)
       .join("\n");
@@ -158,9 +171,9 @@ export default function VisualGarageCustomerApp() {
             callOutPaid ? `PAID via ${selectedChannel.name} · Ref: ${txReference}` : "Pending Instant Transfer"
           })`
         : "";
-    const msg = `Dumela VisualGarage BW! Here is my visual vehicle quote [${refId}]:\n\n*Vehicle:* ${fullVehicleTitle} (${plateNumber.toUpperCase()})\n*Driver:* ${driverName || "Customer"} (${phone || "N/A"})\n*Service Type:* ${serviceType}\n\n*Selected Repairs:*\n${lines}${callOutLine}\n\n*Estimated Total:* *P ${totalBwp.toLocaleString()}*\n${notes ? `Notes: ${notes}` : ""}`;
+    const msg = `Dumela ${driverName || "Driver"}! Your VisualGarage BW Quote [${refId}]:\n\n*Vehicle:* ${fullVehicleTitle} (${plateNumber.toUpperCase()})\n*Service Type:* ${serviceType}\n\n*Selected Repairs:*\n${lines}${callOutLine}\n\n*Estimated Total:* *P ${totalBwp.toLocaleString()}*\n${notes ? `Notes: ${notes}` : ""}`;
     const slash = String.fromCharCode(47);
-    return `https:${slash}${slash}wa.me${slash}${WORKSHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    return `https:${slash}${slash}wa.me${slash}${recipient}?text=${encodeURIComponent(
       msg
     )}`;
   }
@@ -348,7 +361,10 @@ export default function VisualGarageCustomerApp() {
                 type="tel"
                 required
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  setTargetWhatsApp(e.target.value);
+                }}
                 placeholder="+267 71 234 567"
                 className="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
               />
@@ -693,8 +709,32 @@ export default function VisualGarageCustomerApp() {
                 </div>
               </div>
 
-              {/* Action Buttons: Send to Workshop + Instant WhatsApp Quote */}
-              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+              {/* Direct WhatsApp Number Input */}
+              <div className="mt-3.5 rounded-xl border border-emerald-500/30 bg-slate-900/90 p-3">
+                <label className="block text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">
+                  Send Quote Directly to WhatsApp Number
+                </label>
+                <div className="mt-1.5 flex gap-2">
+                  <input
+                    type="tel"
+                    value={targetWhatsApp}
+                    onChange={(e) => setTargetWhatsApp(e.target.value)}
+                    placeholder="+267 71 234 567"
+                    className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
+                  />
+                  <a
+                    href={buildWhatsAppQuoteUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400"
+                  >
+                    Send Now ↗
+                  </a>
+                </div>
+              </div>
+
+              {/* Action Buttons: Book Workshop Bay + Send to Garage WhatsApp */}
+              <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 <button
                   type="button"
                   disabled={chosenRepairs.length === 0}
@@ -705,12 +745,12 @@ export default function VisualGarageCustomerApp() {
                 </button>
 
                 <a
-                  href={buildWhatsAppQuoteUrl()}
+                  href={buildWhatsAppQuoteUrl(undefined, WORKSHOP_WHATSAPP_NUMBER)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-3 text-xs font-extrabold text-slate-950 shadow-lg transition hover:bg-emerald-400"
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-3 text-xs font-extrabold text-emerald-300 transition hover:bg-emerald-500/25"
                 >
-                  <span>Get Quote on WhatsApp ↗</span>
+                  <span>Send to Garage ↗</span>
                 </a>
               </div>
 
